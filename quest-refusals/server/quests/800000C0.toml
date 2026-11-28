@@ -6,4 +6,6 @@ id_name = "QuestHakG_SephalNefane"
 state = 0x6F0009C8
 challenge = 33
 min_level = 35
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:e4542a84", confidence = "high", sample = { sessions = 50 }, fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:e4134c61", confidence = "low", sample = { sessions = 2, lines = 3 } } } }
+xp = 450000
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:e4542a84", confidence = "high", sample = { sessions = 50 }, fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:e4134c61", confidence = "low", sample = { sessions = 2, lines = 3 } }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 450,000; Icefire's quest list gives 600,000", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 450,000; Icefire's quest list gives 600,000", confidence = "low" } } }

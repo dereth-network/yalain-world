@@ -1,5 +1,9 @@
 # Changes
 
+## v0.45.0
+
+- 52 quests now pay the experience the wiki gives, many that paid none. Packs `guide-givers/`, `kill-quests/`, `knorr-mysteries/`, `maps-and-mines/`, `quest-cancel-waits/`, `quest-catalog/`, `quest-durations/`, `quest-pay/`, `quest-pay-levels/`, `quest-points/`, `quest-points-more/`, `quest-refusals/`, `quest-refusals-more/`, `seed-2017/`.
+
 ## v0.44.0
 
 - Creatures the zone guides name now have camps outside Knorr too. Packs `wilds-linvak/`, `wilds-osteth/`, `wilds-omishan/`, `wilds-islands/`.

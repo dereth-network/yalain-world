@@ -5,4 +5,6 @@ id = 0x800000BC
 id_name = "QuestHakD2_ImmortalBurun"
 state = 0x6F0009C4
 min_level = 37
-prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009C4, confidence = "low", fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:a7c64791", confidence = "low", sample = { sessions = 3, lines = 3 } } } }
+xp = 550000
+xp_whole = true
+prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009C4, confidence = "low", fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:a7c64791", confidence = "low", sample = { sessions = 3, lines = 3 } }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 550,000; Icefire's quest list gives 800,000", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 550,000; Icefire's quest list gives 800,000", confidence = "low" } } }

@@ -4,4 +4,6 @@
 id = 0x800000DB
 id_name = "QuestLinG1_LumnaNiffis"
 state = 0x6F0009E3
-prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009E3, confidence = "low" }
+xp = 14000000
+xp_whole = true
+prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009E3, confidence = "low", fields = { xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 14,000,000; Icefire's quest list gives 59,676,035", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 14,000,000; Icefire's quest list gives 59,676,035", confidence = "low" } } }

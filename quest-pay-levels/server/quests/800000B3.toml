@@ -7,7 +7,7 @@ state = 0x6F00098C
 challenge = 6
 retry = 72000
 cancellable = true
-xp = 80
+xp = 150
 xp_whole = true
 min_level = 3
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:18f026b5", confidence = "high", sample = { sessions = 3 }, fields = { xp = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" }, min_level = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" } } }
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:18f026b5", confidence = "high", sample = { sessions = 3 }, fields = { min_level = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 150, as Icefire's quest list gives it; a 2003-05 guide gave 80", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 150, as Icefire's quest list gives it; a 2003-05 guide gave 80", confidence = "low" } } }

@@ -5,4 +5,6 @@ id = 0x800001FF
 id_name = "Quest_KQ4A_SandstoneColossus"
 state = 0x6F000AE9
 challenge = 63
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:b3a781d0", confidence = "high", sample = { sessions = 4 } }
+xp_share = 0.02
+xp_share_level = 64
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:b3a781d0", confidence = "high", sample = { sessions = 4 }, fields = { xp_share = { from = "authored", by = "Dereth Network", note = "the wiki: 2% of a level to level 64; Icefire's quest list agrees", confidence = "low" }, xp_share_level = { from = "authored", by = "Dereth Network", note = "the wiki: 2% of a level to level 64; Icefire's quest list agrees", confidence = "low" } } }

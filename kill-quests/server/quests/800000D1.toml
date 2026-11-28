@@ -4,4 +4,6 @@
 id = 0x800000D1
 id_name = "QuestLinB1_ReedsharkSiltLurker"
 state = 0x6F0009D9
-prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009D9, confidence = "low" }
+xp = 10000000
+xp_whole = true
+prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009D9, confidence = "low", fields = { xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 10,000,000; Icefire's quest list gives 10,787,852", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 10,000,000; Icefire's quest list gives 10,787,852", confidence = "low" } } }

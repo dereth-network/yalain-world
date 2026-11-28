@@ -5,4 +5,6 @@ id = 0x800001E9
 id_name = "Quest_KQ1B_GrizzledMonouga"
 state = 0x6F000AD3
 challenge = 36
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:f820b9e4", confidence = "high", sample = { sessions = 50 } }
+xp = 690000
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:f820b9e4", confidence = "high", sample = { sessions = 50 }, fields = { xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 690,000; Icefire's quest list agrees", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 690,000; Icefire's quest list agrees", confidence = "low" } } }

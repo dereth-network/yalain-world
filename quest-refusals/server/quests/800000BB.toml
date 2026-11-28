@@ -5,4 +5,6 @@ id = 0x800000BB
 id_name = "QuestHakD1_MyrmidonBurun"
 state = 0x6F0009C3
 min_level = 37
-prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009C3, confidence = "low", fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:6c3af423", confidence = "low", sample = { sessions = 3, lines = 3 } } } }
+xp = 450000
+xp_whole = true
+prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009C3, confidence = "low", fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:6c3af423", confidence = "low", sample = { sessions = 3, lines = 3 } }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 450,000; Icefire's quest list gives 600,000", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 450,000; Icefire's quest list gives 600,000", confidence = "low" } } }

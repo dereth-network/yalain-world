@@ -4,4 +4,6 @@
 id = 0x800000DC
 id_name = "QuestLinG2_VeinuNiffis"
 state = 0x6F0009E4
-prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009E4, confidence = "low" }
+xp = 21000000
+xp_whole = true
+prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009E4, confidence = "low", fields = { xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 21,000,000; Icefire's quest list gives 141,206,948", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 21,000,000; Icefire's quest list gives 141,206,948", confidence = "low" } } }

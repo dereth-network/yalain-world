@@ -5,4 +5,6 @@ id = 0x400002D7
 id_name = "QuestMapsFindBooks"
 state = 0x6F000D41
 challenge = -999
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:4196dd73", confidence = "high", sample = { sessions = 3 } }
+xp_share = 0.04
+xp_share_level = 55
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:4196dd73", confidence = "high", sample = { sessions = 3 }, fields = { xp_share = { from = "authored", by = "Dereth Network", note = "the wiki: 4% of a level to level 55; Icefire's quest list agrees", confidence = "low" }, xp_share_level = { from = "authored", by = "Dereth Network", note = "the wiki: 4% of a level to level 55; Icefire's quest list agrees", confidence = "low" } } }

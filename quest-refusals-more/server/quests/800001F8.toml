@@ -4,8 +4,8 @@
 id = 0x800001F8
 id_name = "Quest_KQ2G_SkeletonLancer"
 state = 0x6F000AE2
-xp_share = 0.025
+xp_share = 0.03
 xp_share_level = 56
 retry = 604800
 min_level = 56
-prov = { from = "derived", rule = "quest-death-effect", record = 0x6F000AE2, confidence = "low", fields = { xp_share = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" }, xp_share_level = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" }, retry = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" }, min_level = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it; guide-givers gives it", confidence = "low" } } }
+prov = { from = "derived", rule = "quest-death-effect", record = 0x6F000AE2, confidence = "low", fields = { retry = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it", confidence = "low" }, min_level = { from = "authored", by = "Dereth Network", note = "as a player's guide of the time gives it; guide-givers gives it", confidence = "low" }, xp_share = { from = "authored", by = "Dereth Network", note = "the wiki: 3% of a level to level 56, as Icefire's quest list gives it; a 2003-05 guide gave 2.5% of a level to level 56", confidence = "low" }, xp_share_level = { from = "authored", by = "Dereth Network", note = "the wiki: 3% of a level to level 56, as Icefire's quest list gives it; a 2003-05 guide gave 2.5% of a level to level 56", confidence = "low" } } }

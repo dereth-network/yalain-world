@@ -8,7 +8,10 @@ challenge = 50
 retry = 529200
 duration = 86400
 min_level = 50
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:3613460b", confidence = "medium", sample = { sessions = 2 }, fields = { min_level = { from = "authored", by = "Dereth Network", note = "the wiki: level 50; the install's setup names no least level", confidence = "low" }, retry = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" }, duration = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" } } }
+xp_share = 0.07
+xp_share_level = 53
+xp_most = 44757025
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:3613460b", confidence = "medium", sample = { sessions = 2 }, fields = { min_level = { from = "authored", by = "Dereth Network", note = "the wiki: level 50; the install's setup names no least level", confidence = "low" }, retry = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" }, duration = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" }, xp_share = { from = "authored", by = "Dereth Network", note = "the wiki: 7% of a level to level 53, at most 44,757,025 (less the 1% more it adds at 55); Icefire's quest list gives 2% of a level", confidence = "low" }, xp_share_level = { from = "authored", by = "Dereth Network", note = "the wiki: 7% of a level to level 53, at most 44,757,025 (less the 1% more it adds at 55); Icefire's quest list gives 2% of a level", confidence = "low" }, xp_most = { from = "authored", by = "Dereth Network", note = "the wiki: 7% of a level to level 53, at most 44,757,025 (less the 1% more it adds at 55); Icefire's quest list gives 2% of a level", confidence = "low" } } }
 
 [[step]]
 key = "w-given"

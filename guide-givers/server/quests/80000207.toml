@@ -6,7 +6,9 @@ id_name = "Quest_KQ4I_LinthesDivinator"
 state = 0x6F000AF1
 challenge = 73
 retry = 72000
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:9bcbdf3c", confidence = "medium", sample = { sessions = 2 }, fields = { retry = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" } } }
+xp_share = 0.03
+xp_share_level = 73
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:9bcbdf3c", confidence = "medium", sample = { sessions = 2 }, fields = { retry = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" }, xp_share = { from = "authored", by = "Dereth Network", note = "the wiki: 3% of a level to level 73; Icefire's quest list agrees", confidence = "low" }, xp_share_level = { from = "authored", by = "Dereth Network", note = "the wiki: 3% of a level to level 73; Icefire's quest list agrees", confidence = "low" } } }
 
 [[step]]
 key = "w-given"

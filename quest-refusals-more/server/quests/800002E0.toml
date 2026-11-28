@@ -7,4 +7,6 @@ state = 0x6F000CC9
 challenge = 18
 cancellable = true
 min_level = 20
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:c249d3f3", confidence = "low", sample = { sessions = 1 }, fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:49efa791", confidence = "low", sample = { sessions = 1, lines = 1 }, note = "the person's under-level line as recorded; journal-hand-ins gives it" } } }
+xp = 5000
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:c249d3f3", confidence = "low", sample = { sessions = 1 }, fields = { min_level = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-REFUSALS-2017", ref = "c:49efa791", confidence = "low", sample = { sessions = 1, lines = 1 }, note = "the person's under-level line as recorded; journal-hand-ins gives it" }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 5,000; Icefire's quest list agrees", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 5,000; Icefire's quest list agrees", confidence = "low" } } }

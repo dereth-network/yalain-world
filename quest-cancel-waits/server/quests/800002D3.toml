@@ -8,4 +8,6 @@ challenge = 14
 cancellable = true
 retry = 518400
 cancel_wait = 18000
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:1b2608e0", confidence = "medium", sample = { sessions = 2 }, fields = { retry = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" }, cancel_wait = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CANCEL-WAITS-2017", ref = "c:f526f2c4", confidence = "low", sample = { sessions = 1 } } } }
+xp = 2500
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:1b2608e0", confidence = "medium", sample = { sessions = 2 }, fields = { retry = { from = "authored", by = "Dereth Network", note = "from a player's guide of the time; no recording", confidence = "low" }, cancel_wait = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CANCEL-WAITS-2017", ref = "c:f526f2c4", confidence = "low", sample = { sessions = 1 } }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 2,500; Icefire's quest list agrees", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 2,500; Icefire's quest list agrees", confidence = "low" } } }

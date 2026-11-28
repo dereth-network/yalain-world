@@ -9,4 +9,6 @@ retry = 518400
 cancellable = true
 duration = 172800.0
 qp = 30000
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:4ea0d763", confidence = "high", sample = { sessions = 3 }, fields = { duration = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-DURATIONS-2017", ref = "c:87968ddb", confidence = "medium", sample = { sessions = 2 } }, qp = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-POINTS-2017", ref = "c:dda12f76", confidence = "medium", sample = { sessions = 1 } } } }
+xp = 315000
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:4ea0d763", confidence = "high", sample = { sessions = 3 }, fields = { duration = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-DURATIONS-2017", ref = "c:87968ddb", confidence = "medium", sample = { sessions = 2 } }, qp = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-POINTS-2017", ref = "c:dda12f76", confidence = "medium", sample = { sessions = 1 } }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 315,000; Icefire's quest list gives 250,000", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 315,000; Icefire's quest list gives 250,000", confidence = "low" } } }

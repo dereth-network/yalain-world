@@ -7,4 +7,6 @@ state = 0x6F000CBD
 challenge = 13
 cancellable = true
 cancel_wait = 18000
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:1b831253", confidence = "high", sample = { sessions = 3 }, fields = { cancel_wait = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CANCEL-WAITS-2017", ref = "c:5c5452e7", confidence = "low", sample = { sessions = 1 } } } }
+xp = 1200
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUESTS-2017", ref = "c:1b831253", confidence = "high", sample = { sessions = 3 }, fields = { cancel_wait = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CANCEL-WAITS-2017", ref = "c:5c5452e7", confidence = "low", sample = { sessions = 1 } }, xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 1,200; Icefire's quest list agrees", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 1,200; Icefire's quest list agrees", confidence = "low" } } }

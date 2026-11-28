@@ -5,4 +5,6 @@ id = 0x800001F1
 id_name = "Quest_KQ1J_BanderlingBerserker"
 state = 0x6F000ADB
 challenge = 48
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:656b4589", confidence = "high", sample = { sessions = 7 } }
+xp = 9000000
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:656b4589", confidence = "high", sample = { sessions = 7 }, fields = { xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 9,000,000; Icefire's quest list agrees", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 9,000,000; Icefire's quest list agrees", confidence = "low" } } }

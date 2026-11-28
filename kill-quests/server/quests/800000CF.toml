@@ -4,4 +4,6 @@
 id = 0x800000CF
 id_name = "QuestLinA2_OlthoiNymphWorker"
 state = 0x6F0009D7
-prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009D7, confidence = "low" }
+xp = 12000000
+xp_whole = true
+prov = { from = "derived", rule = "quest-death-effect", record = 0x6F0009D7, confidence = "low", fields = { xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 12,000,000; Icefire's quest list gives 119,705,146", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 12,000,000; Icefire's quest list gives 119,705,146", confidence = "low" } } }

@@ -5,4 +5,6 @@ id = 0x800001EC
 id_name = "Quest_KQ1E_IridescentSoldier"
 state = 0x6F000AD6
 challenge = 41
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:c1cb9b63", confidence = "high", sample = { sessions = 51 } }
+xp = 2000000
+xp_whole = true
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:c1cb9b63", confidence = "high", sample = { sessions = 51 }, fields = { xp = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 2,000,000; Icefire's quest list agrees", confidence = "low" }, xp_whole = { from = "authored", by = "Dereth Network", note = "the wiki: a fixed 2,000,000; Icefire's quest list agrees", confidence = "low" } } }

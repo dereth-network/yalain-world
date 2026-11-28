@@ -5,4 +5,6 @@ id = 0x80000202
 id_name = "Quest_KQ4D_SwarmDroneNymph"
 state = 0x6F000AEC
 challenge = 66
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:91710289", confidence = "high", sample = { sessions = 3 } }
+xp_share = 0.02
+xp_share_level = 66
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-CATALOG-2017", ref = "c:91710289", confidence = "high", sample = { sessions = 3 }, fields = { xp_share = { from = "authored", by = "Dereth Network", note = "the wiki: 2% of a level to level 66; Icefire's quest list agrees", confidence = "low" }, xp_share_level = { from = "authored", by = "Dereth Network", note = "the wiki: 2% of a level to level 66; Icefire's quest list agrees", confidence = "low" } } }
