@@ -1,0 +1,11 @@
+# A hidden quest that holds only a wait: given by its items' uses (each use's second effect), it runs out at once,
+# and its wait keeps the items, which need it able to be given, from being used again until the wait is over.
+
+[[quest]]
+id = 0x400002AC
+id_name = "QuestDestroyArchonsRewards"
+state = 0x6F00076B
+retry = 79200
+visible = false
+ends_as_given = true
+prov = { from = "authored", by = "Dereth Network", note = "its setup's duration is exactly 0, not the -1 or nothing of none: read as running out as given (AC2-EVID-SRV-QUEST-ZERO-DURATION); a giving that never took hold is not ruled out", confidence = "medium", fields = { retry = { from = "derived", rule = "quest-setup-static", record = 0x6F00076B }, visible = { from = "derived", rule = "quest-setup-static", record = 0x6F00076B } } }

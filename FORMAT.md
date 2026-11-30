@@ -338,7 +338,7 @@ at and above which that share pays no more), `xp_least`, `xp_most` (the least an
 its player but never shown, in no journal and no update; left out, a quest is shown when its
 definition has a description), `min_level` (the least level a player is given it at; a person whose
 step would give it says its refusal of the quest, a `refuse-use` line naming it, to a player under
-it), `fails_on_death` (true: it fails when its player dies; left out, as the quest's setup in the install says), `fails_on_logout` (true: it fails when its player leaves the world; left out, as the setup says), `fails_on_teleport` (true: it fails when its player goes through portal space, by a portal, a door, a recall or any sending but a dead player's return; left out, as the setup says), `duration_by_calendar` (true: its `duration` runs on the calendar, its player in the world or not, and a player away as it runs out finds the quest failed on entering; left out, false), `once` (true: given only once, done never given again; false: given again;
+it), `fails_on_death` (true: it fails when its player dies; left out, as the quest's setup in the install says), `fails_on_logout` (true: it fails when its player leaves the world; left out, as the setup says), `fails_on_teleport` (true: it fails when its player goes through portal space, by a portal, a door, a recall or any sending but a dead player's return; left out, as the setup says), `duration_by_calendar` (true: its `duration` runs on the calendar, its player in the world or not, and a player away as it runs out finds the quest failed on entering; left out, false), `ends_as_given` (true: it runs out as it is given, failing at once, untold if hidden, with its `retry` wait from then, so an item that needs it able to be given waits that long between uses; it names no `duration`; left out, false), `once` (true: given only once, done never given again; false: given again;
 left out, as the quest's setup in the install says), `fellows` (true: a kill's move on it reaches the killer's fellows; false: only the killer; left out, as the quest's setup in the install says, and only the killer for a quest with no setup). Its name, description, icon, journal
 and the effects each of its updates puts on the player are the definition's; a name whose text the
 install doesn't hold (its table, or the table the name's entry sends it on to, is missing) is said
@@ -866,9 +866,11 @@ meters within the landblock, from 0 up to 160), and its shape, one of: `radius` 
 rectangle, in degrees clockwise from north. The world builder builds it into the client's data; the
 server has no use for it.
 
-**`[[effect_name]]`**: the saved state an effect's name stands for, where the install names the effect
-(an item's use, a wearer's or a death's effect) and the server can't resolve the name: `name` (the name, as
-text) and `state` (the saved state, `0x6F...` or `0x70...`). A name the server already resolves (by its effect
+**`[[effect_name]]`**: what an effect's name stands for, where the install names the effect (an item's use,
+a wearer's or a death's effect) and the server can't resolve the name: `name` (the name, as text) and `state`
+(the saved state, `0x6F...` or `0x70...`), or in place of `state` a quest's move: `quest` (a quest a
+`[[quest]]` row defines) and `update` (`bestow`, `increment`, `complete` or `fail`). An item's use naming a
+quest's move makes it for the user after the use's other effects, as a quest's effect would. A name the server already resolves (by its effect
 enumeration's value and the install's one effect of that value, or by a package of the name) can't be given a
 row: `yalain world check --dats <install>` says which state it resolves to.
 
