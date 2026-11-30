@@ -1,21 +1,29 @@
-# Builds and publishes a world release from a tag.
+# Builds and publishes a release of the world database from a tag: the archive
+# `yalain-world-<tag>.zip`, its SHA-256, and manifest.json, which names the world's one layer with its
+# digest, its version and its pack (the archive, with the oldest Yalain that serves it).
 #
-# To release: build the archive with the pinned `yalain` (`yalain world release . --tag v<version>
-# --package-only` prints its SHA-256), set `version` and the hash in release.toml, commit, tag
-# `v<version>` on Forgejo, and push the tag there. The mirror carries it here, and this workflow does
-# the rest. Tags always start on Forgejo, so the mirror can't prune them. Nothing here pushes to any
-# repository; it only makes the release. The pin a server build follows still moves by a commit in
-# dereth.
+# Every push to main that changes the world's rows gets a release. The release script checks the world
+# (`yalain world check`, a compile against the game's files, the privacy checks), builds the release with
+# release.toml's builder, picks the version by the rule, works out the oldest Yalain that serves it, and
+# prints the tag to make: `v<version>`, annotated, its message holding `manifest.json sha256 <hex>` and
+# `min_yalain <version>` (and `fix: <why>` for a fix). The tag is made on Forgejo and pushed there with
+# main; the mirror carries it here, and this workflow does the rest. Tags always start on Forgejo, so the
+# mirror can't prune them. Nothing here pushes to any repository; it only makes the release.
 #
-# The archive is packaged with --package-only: the files must read, but their rows aren't checked,
-# so the builder can be an older `yalain` than the one the rows are written for. The rows are
-# checked before the tag, by `yalain world check` with a build that knows them. A build that knows
-# every row packages the same bytes with or without it. The builder must be one that has the flag.
+# The version rule: the world's format_version grew, the major number; any other change to a value in
+# world.toml, world.lock or a pack's .toml files, the minor number, or the patch number when the tag says
+# the release is a fix; nothing changed, no release.
 #
-# It refuses to publish when the archive's hash differs from release.toml's, when what it built
-# with isn't what release.toml pins, or when a pack the last release held has changed but kept its
-# version. Running it by hand on main is a dry run: the same builds and checks, the files kept as a
-# workflow artifact for 7 days, nothing published.
+# The archive is packaged with --package-only: the files must read, but their rows aren't checked, so the
+# builder can be an older `yalain` than the one the rows are written for. The rows are checked before the
+# tag, by a build that knows them. A build that knows every row packages the same bytes with or without it.
+#
+# The previous release is the newest one published here, read before this one is made. It refuses to
+# publish when the manifest's hash differs from the tag's (the same files must give the same bytes here as
+# where the tag was made), when what it built with isn't what release.toml pins, when the version isn't
+# the rule's, when a pack the previous release held changed but kept its version, or when world.lock
+# dropped or renumbered a symbol. Running it by hand is a dry run of the next version: the same builds and
+# checks, the files kept as a workflow artifact for 7 days, nothing published.
 name: Release
 
 on:
@@ -26,8 +34,9 @@ on:
 permissions:
   contents: read
 
+# One release at a time, each after the one before: a release reads the newest published one.
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 jobs:
@@ -38,14 +47,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     outputs:
-      tag: ${{ steps.pin.outputs.tag }}
+      tag: ${{ steps.plan.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           fetch-depth: 0
 
-      - name: Read release.toml, and the tag names its version
+      - name: The tag as it was made, with its message
+        if: github.ref_type == 'tag'
+        env:
+          TAG: ${{ github.ref_name }}
+        run: git fetch --force origin "+refs/tags/$TAG:refs/tags/$TAG"
+
+      - name: Read release.toml and the tag
         id: pin
         run: python3 -B .github/workflows/release-check.py pin
 
@@ -53,8 +68,31 @@ jobs:
         if: github.ref_type == 'tag'
         run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
 
-      - name: Every pack changed since the last release moved its version
-        run: python3 -B .github/workflows/release-check.py versions
+      - name: The manifest of the newest release, the one before this
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p previous
+          if gh release view --repo "$GITHUB_REPOSITORY" --json tagName,assets \
+              --jq '[.tagName, (any(.assets[]; .name == "manifest.json"))] | @tsv' > latest.tsv 2> /dev/null; then
+            read -r latest has < latest.tsv
+            if [ "$has" = true ]; then
+              gh release download "$latest" --repo "$GITHUB_REPOSITORY" --pattern manifest.json --dir previous
+            else
+              # Made before releases carried a manifest: worked out from its tag.
+              python3 -B .github/workflows/release-check.py before "$latest" previous/manifest.json
+            fi
+          fi
+
+      - name: The version, by the rule
+        id: plan
+        env:
+          TAG: ${{ steps.pin.outputs.tag }}
+          FIX: ${{ steps.pin.outputs.fix }}
+        run: |
+          if [ -f previous/manifest.json ]; then before=previous/manifest.json; else before=-; fi
+          fix=(); if [ "$FIX" = true ]; then fix=(--fix); fi
+          python3 -B .github/workflows/release-check.py plan "$before" --tag "$TAG" "${fix[@]}"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -73,18 +111,28 @@ jobs:
 
       - name: Make the release's files
         env:
-          TAG: ${{ steps.pin.outputs.tag }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          SINCE: ${{ steps.plan.outputs.since }}
+          MIN_YALAIN: ${{ steps.pin.outputs.min_yalain }}
+          FIX: ${{ steps.pin.outputs.fix }}
         run: |
           # The change log's section runs from the release before this one.
-          previous=$(git tag --list 'v*' --sort=-v:refname | grep -vxF "$TAG" | head -n 1)
-          builder/target/release/yalain world release . --tag "$TAG" ${previous:+--since "$previous"} --out release --package-only
+          builder/target/release/yalain world release . --tag "$TAG" ${SINCE:+--since "$SINCE"} --out release --package-only
+          if [ -f previous/manifest.json ]; then before=previous/manifest.json; else before=-; fi
+          fix=(); if [ "$FIX" = true ]; then fix=(--fix); fi
+          python3 -B .github/workflows/release-check.py manifest release "$before" "$TAG" "$MIN_YALAIN" "${fix[@]}"
 
-      - name: Refuse anything but what release.toml states
+      - name: Refuse anything but what release.toml and the tag state
         env:
           TOOLCHAIN: ${{ steps.pin.outputs.toolchain }}
+          MANIFEST: ${{ steps.pin.outputs.manifest }}
+          FIX: ${{ steps.pin.outputs.fix }}
         run: |
           rustc_said=$(cd builder && rustc "+$TOOLCHAIN" -V)
-          python3 -B .github/workflows/release-check.py verify builder release "$rustc_said"
+          python3 -B .github/workflows/release-check.py verify builder release "$rustc_said" $MANIFEST
+          if [ -f previous/manifest.json ]; then before=previous/manifest.json; else before=-; fi
+          fix=(); if [ "$FIX" = true ]; then fix=(--fix); fi
+          python3 -B .github/workflows/release-check.py versions "$before" release/manifest.json "${fix[@]}"
           (cd release && sha256sum -c ./*.sha256)
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
@@ -114,7 +162,8 @@ jobs:
           TAG: ${{ needs.build.outputs.tag }}
         run: |
           # --verify-tag: never let the release make a tag here that the mirror would prune.
-          # Not a draft and not a prerelease. The notes are the release's description, not a file.
+          # Not a draft and not a prerelease: the next release reads the newest published one's manifest.
+          # The notes are the release's description, not a file.
           mv "release/yalain-world-$TAG.notes.md" notes.md
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --latest \
             --title "$TAG" --notes-file notes.md release/*

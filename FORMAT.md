@@ -82,6 +82,10 @@ description = "People of Arwic's market."
 
 A released pack that changes raises its `version` before the next release: the minor number when
 what it does grows, the patch number when it only changes rows. A release refuses one that didn't.
+The world's own version is the release's, set by the rule in `README.md`, not by hand.
+
+`world.lock` only grows: a symbol it holds keeps its id from one release to the next, and its id is
+never given to another symbol of its kind. A release refuses a lock that dropped or renumbered one.
 
 ## Values
 

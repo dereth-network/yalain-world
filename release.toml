@@ -1,15 +1,12 @@
-# The inputs of the next release, which release.yml refuses to publish without.
-# Set them for each release; this file isn't in the archive, so its bytes don't change the hash.
-
-version = "0.45.0"
+# The builder every release of this world is made with (.github/workflows/release.yml). The version, the
+# manifest's hash and the oldest Yalain that serves the release aren't here: the release script picks the
+# version by the rule and puts all three in the tag. This file isn't in the archive.
 
 [builder]
 url = "https://github.com/dereth-network/dereth"
-# A commit the mirror holds, its Cargo.lock's SHA-256, and what `rustc -V` says.
+# A commit of dereth-network/dereth the mirror holds, whose `yalain world release --package-only` packages
+# this world; its Cargo.lock's SHA-256; and what `rustc -V` says for the compiler it is built with. It moves
+# only when the archive's format does.
 commit = "b5a5da6ab286bd63f8c2d16d7c05a9ccbb7da591"
 cargo_lock_sha256 = "76eeaf9638553ea132a45e2fd00e87545cfb179c9ba3d0b71dfdff7a7dce6117"
 toolchain = "rustc 1.98.1 (48a229cea 2026-09-01)"
-
-[archive]
-# What `yalain world release . --tag v<version> --package-only` printed.
-sha256 = "6a8f60c5ad8c925fe522622b13a9a5478bb6980b14953f5704607a22744407b6"
