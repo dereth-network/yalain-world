@@ -657,6 +657,7 @@ the recordings show it fight. One row for each effect.
 | `area` | | its missile lands on every creature this many meters from where it falls; left out, on its target alone |
 | `taunts` | | true: its strikes taunt, and the creature may turn on it; whether they harm is its skill's |
 | `ends_on_strike` | | true: it ends as its first strike lands, what the strike carries landing first |
+| `death_attack` | | the attack it uses as it is killed, one its template names (or a compile refuses the row): before it falls it uses it where it stands, on every creature its owner may harm within the attack's area, what lands hurting them and leaving its skill's target effects at once; an attack that does no damage of its own lands by `lands`, for the effects it leaves. It never uses it alive, and a pet that dies by an order or with its owner uses nothing |
 | `vigor_per_level` | | its greatest vigor for each level; the pets' own when left out |
 | `vigor_per_second` | | it pays its attacks' vigor, which comes back this much a second; left out, its attacks cost it nothing |
 | `outdoors_only` | | true: it can't be set down indoors, and a summoning there fails |

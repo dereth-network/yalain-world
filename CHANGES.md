@@ -7,6 +7,7 @@
 - Eshivon now tells where a cache gem leads and teaches tool crafters the cache machines. Pack `arcanum-caches/`.
 - The cleansed forge in the plane of chaos now takes some vitae for your blood. Pack `chaos-forge-armor/`.
 - A guild officer in Cragstone's market now sells peddler permits for more listings. Pack `consignment-limits/`.
+- The taunting orb pet now blasts the creatures beside it as it is killed. Pack `pet-armor/`.
 
 ## v0.45.0
 

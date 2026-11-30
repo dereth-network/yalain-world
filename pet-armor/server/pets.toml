@@ -133,10 +133,12 @@ template = 0x4700083E
 flags = 1096
 health = [{ level = 1, health = 20 }, { level = 12, health = 236 }, { level = 14, health = 273 }, { level = 40, health = 918 }, { level = 43, health = 1038 }, { level = 54, health = 1553 }, { level = 68, health = 2135 }, { level = 89, health = 3189 }]
 armor = [{ level = 1, armor = 0 }, { level = 89, armor = 178 }]
+lands = 0.3
 taunts = true
 corpse_after = 1.1
 attacks = [{ skill = 1024, weight = 1 }]
-prov = { from = "derived", rule = "pet-from-its-effect", confidence = "high", fields = { health = { from = "capture", evidence = "AC2-EVID-WDB-PET-HEALTH-2017", ref = "pet 4700083E", confidence = "medium" }, attacks = { from = "capture", evidence = "AC2-EVID-WDB-PET-ATTACKS-2017", ref = "pet 4700083E", confidence = "high" }, armor = { from = "capture", evidence = "AC2-EVID-WDB-PET-ARMOR-2017", ref = "pet 4700083D", confidence = "low", note = "the Axe Orb's line: another orb, of its class of pet" } } }
+death_attack = 1021
+prov = { from = "derived", rule = "pet-from-its-effect", confidence = "high", fields = { health = { from = "capture", evidence = "AC2-EVID-WDB-PET-HEALTH-2017", ref = "pet 4700083E", confidence = "medium" }, attacks = { from = "capture", evidence = "AC2-EVID-WDB-PET-ATTACKS-2017", ref = "pet 4700083E", confidence = "high" }, armor = { from = "capture", evidence = "AC2-EVID-WDB-PET-ARMOR-2017", ref = "pet 4700083D", confidence = "low", note = "the Axe Orb's line: another orb, of its class of pet" }, death_attack = { from = "authored", by = "Dereth Network", note = "2017: each of the 11 orbs killed in view used its other skill as the killing blow came, then fell, its corpse a second later; none used it alive", confidence = "medium" }, lands = { from = "authored", by = "Dereth Network", note = "2017: that blast landed on 3 of the 10 creatures it reached, the rest evading; its strikes in life harm nothing, so only the blast lands or not", confidence = "low" } } }
 
 [[pet]]
 effect = 0x70000783
