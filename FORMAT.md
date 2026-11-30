@@ -866,11 +866,9 @@ meters within the landblock, from 0 up to 160), and its shape, one of: `radius` 
 rectangle, in degrees clockwise from north. The world builder builds it into the client's data; the
 server has no use for it.
 
-**`[[effect_name]]`**: what an effect's name stands for, where the install names the effect (an item's use,
-a wearer's or a death's effect) and the server can't resolve the name: `name` (the name, as text) and `state`
-(the saved state, `0x6F...` or `0x70...`), or in place of `state` a quest's move: `quest` (a quest a
-`[[quest]]` row defines) and `update` (`bestow`, `increment`, `complete` or `fail`). An item's use naming a
-quest's move makes it for the user after the use's other effects, as a quest's effect would. A name the server already resolves (by its effect
+**`[[effect_name]]`**: the saved state an effect's name stands for, where the install names the effect
+(an item's use, a wearer's or a death's effect) and the server can't resolve the name: `name` (the name, as
+text) and `state` (the saved state, `0x6F...` or `0x70...`). A name the server already resolves (by its effect
 enumeration's value and the install's one effect of that value, or by a package of the name) can't be given a
 row: `yalain world check --dats <install>` says which state it resolves to.
 
