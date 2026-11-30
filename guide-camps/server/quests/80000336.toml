@@ -6,4 +6,6 @@ quest = 0x80000336
 needs = 2
 trigger = { use = 0x470032BA }
 update = "complete"
-prov = { from = "authored", by = "Dereth Network", note = "who takes it back: the quest's own journal and AC2 Hero; no recording", confidence = "medium" }
+gives = [0x47000538]
+counts = [700]
+prov = { from = "authored", by = "Dereth Network", note = "who takes it back: the quest's own journal and AC2 Hero; no recording", confidence = "medium", fields = { gives = { from = "authored", by = "Dereth Network", note = "the bounty's own token (number 9) names this reward in its description; retail paid it from her server-side behavior, which no source holds", confidence = "medium" }, counts = { from = "authored", by = "Dereth Network", note = "the bounty's own token (number 9) names this reward in its description; retail paid it from her server-side behavior, which no source holds", confidence = "medium" } } }

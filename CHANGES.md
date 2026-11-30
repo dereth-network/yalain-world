@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The Shinoko bounties now pay coins when you finish them. Pack `guide-camps/`.
 - Drudgenip now keeps your vitae if you die while it lasts. New pack `drudgenip/`.
 - Touching a menhir in the master vaults now sacrifices a tenth of your vitae. Packs `quest-uses/`, `linvak-omishan-vaults/`.
 - Eshivon now tells where a cache gem leads and teaches tool crafters the cache machines. Pack `arcanum-caches/`.
