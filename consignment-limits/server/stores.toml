@@ -1,7 +1,33 @@
 # A player holds three consignments at each broker, on sale, expired or sold and not yet collected: Turbine's January
 # 2005 notes let a player list three items at each vendor, and a permit bought from a guild officer one to four more.
 # The install's brokers allow an account seven at each, the most the notes' permits reach. No recording shows a player
-# past one consignment at a broker, and none shows the officer, so no permit is sold.
+# past one consignment at a broker, and none shows the officer.
 [[consignments]]
 at_a_broker = 3
 prov = { from = "authored", by = "Dereth Network", note = "three items per vendor: Turbine's January 2005 notes; the install's store groups allow an account seven, the notes' three plus the largest permit's four; no recording shows more than one at a broker", confidence = "medium" }
+
+# The merchants' guild officer sells the install's four permits from his own store, each to a player who could register one
+# now (the permit quest not done within its wait).
+[[keeper]]
+template = 0x4700336B
+prov = { from = "authored", by = "Dereth Network", note = "the officer's template names the permit store; no recording shows him or his store", confidence = "low" }
+
+[[sale]]
+store = 0x6F0016F0
+ordinal = 0
+prov = { from = "derived", rule = "store-sales-unseen", record = 0x6F0016F0 }
+
+[[sale]]
+store = 0x6F0016F0
+ordinal = 1
+prov = { from = "derived", rule = "store-sales-unseen", record = 0x6F0016F0 }
+
+[[sale]]
+store = 0x6F0016F0
+ordinal = 2
+prov = { from = "derived", rule = "store-sales-unseen", record = 0x6F0016F0 }
+
+[[sale]]
+store = 0x6F0016F0
+ordinal = 3
+prov = { from = "derived", rule = "store-sales-unseen", record = 0x6F0016F0 }

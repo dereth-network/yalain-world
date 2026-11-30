@@ -1,0 +1,59 @@
+# The officer registers a permit given him: the install's hidden permit quest, done at once, keeps a player to one
+# permit until it runs out, and the permit's extra consignments last as long. Edit this pack's rows.
+
+[[quest]]
+id = 0x800000B0
+retry = 2570400
+prov = { from = "authored", by = "Dereth Network", note = "the install's hidden permit quest the officer's permits are sold on; given again 29 days 18 hours after, the life Turbine's January 2005 notes give a permit, as his lines say one waits for it to end", confidence = "low" }
+
+[[step]]
+key = "apprentice"
+quest = 0x800000B0
+needs = 0
+trigger = { give = 0x47001AE6, to = 0x4700336B }
+update = "complete"
+takes = [0x47001AE6]
+tell = { table = 0x25002ACE, string = 0x25CEB23A }
+effects = [0x6F00249C]
+effects_spellcraft = 1
+effects_lasts = 2570400
+prov = { from = "authored", by = "Dereth Network", note = "the permit given to the officer: 1 more consignment at every broker, as its own description and the officer's line for it say, for the 29 days 18 hours Turbine's January 2005 notes give a permit", confidence = "low" }
+
+[[step]]
+key = "junior"
+quest = 0x800000B0
+needs = 0
+trigger = { give = 0x47001AE7, to = 0x4700336B }
+update = "complete"
+takes = [0x47001AE7]
+tell = { table = 0x25002ACE, string = 0xE5CEB23A }
+effects = [0x6F00249C]
+effects_spellcraft = 2
+effects_lasts = 2570400
+prov = { from = "authored", by = "Dereth Network", note = "the permit given to the officer: 2 more consignments at every broker, as its own description and the officer's line for it say, for the 29 days 18 hours Turbine's January 2005 notes give a permit", confidence = "low" }
+
+[[step]]
+key = "master"
+quest = 0x800000B0
+needs = 0
+trigger = { give = 0x47001AE8, to = 0x4700336B }
+update = "complete"
+takes = [0x47001AE8]
+tell = { table = 0x25002ACE, string = 0xA5CEB23A }
+effects = [0x6F00249C]
+effects_spellcraft = 3
+effects_lasts = 2570400
+prov = { from = "authored", by = "Dereth Network", note = "the permit given to the officer: 3 more consignments at every broker, as its own description and the officer's line for it say, for the 29 days 18 hours Turbine's January 2005 notes give a permit", confidence = "low" }
+
+[[step]]
+key = "professional"
+quest = 0x800000B0
+needs = 0
+trigger = { give = 0x47001AE9, to = 0x4700336B }
+update = "complete"
+takes = [0x47001AE9]
+tell = { table = 0x25002ACE, string = 0x65CEB23B }
+effects = [0x6F00249C]
+effects_spellcraft = 4
+effects_lasts = 2570400
+prov = { from = "authored", by = "Dereth Network", note = "the permit given to the officer: 4 more consignments at every broker, as its own description and the officer's line for it say, for the 29 days 18 hours Turbine's January 2005 notes give a permit", confidence = "low" }

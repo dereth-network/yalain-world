@@ -6,6 +6,7 @@
 - Touching a menhir in the master vaults now sacrifices a tenth of your vitae. Packs `quest-uses/`, `linvak-omishan-vaults/`.
 - Eshivon now tells where a cache gem leads and teaches tool crafters the cache machines. Pack `arcanum-caches/`.
 - The cleansed forge in the plane of chaos now takes some vitae for your blood. Pack `chaos-forge-armor/`.
+- A guild officer in Cragstone's market now sells peddler permits for more listings. Pack `consignment-limits/`.
 
 ## v0.45.0
 

@@ -314,7 +314,8 @@ draws is then treasure of that level, each piece worth a draw from that band; it
 
 **`[[sale]]`**: what a store's listing shows that the store template lacks. `store`, `ordinal`,
 `stack`, `icon` (`{ layer, picture, color }`), `product`†, `cost`†, `currency`†, `name`† /
-`name_text`. Who a sale is for (a race, a least level, quests at a status) and whether its store
+`name_text`. Who a sale is for (a race, a least level, quests at a status, or a quest a player could be given now:
+not under way, and never had or its wait to be given again over) and whether its store
 hides from a player the sales the player may not have (else shows them restricted) are the
 install's.
 
@@ -373,7 +374,9 @@ picked by weight each time it runs: at least two `{ template, weight }`, each a 
 Lugian, 4 Tumerok, 8 Drudge, 16 Empyrean; every race when left out), `effects_last` (true: the
 quest's update is told before the effects and their text, not after them), `effects_quiet` (true: the effects tell
 none of their own lines, as a recipe or a skill they grant would, and the `text` is still told; only with
-`effects`), `told_refused` (true, on a step that gives its quest: when the quest is under way or its wait to be taken
+`effects`), `effects_spellcraft` (above 0: the spellcraft the effects go on at; 1 when left out; only with `effects`),
+`effects_lasts` (seconds, above 0: how long each record the effects make lasts, in place of each effect's own duration,
+so an effect with none of its own makes a record too; left out, their own; only with `effects`), `told_refused` (true, on a step that gives its quest: when the quest is under way or its wait to be taken
 again is not over, the step still says its line once its pause is over, and the player is told the giving was refused
 and why), `wants` (for a give, exactly how many of the item it wants: any other count is refused and handed
 back, with the person's `refuse-give` line naming the quest and the `item` if it has one, else its plain refusal; left out, it runs for whatever is given and takes it all), `transforms` (a give's step that makes its player a hero: `{ seconds, fx, behavior, text, name }`, below), `chance` (above 0 and at most 1: the chance it runs each time it may, drawn once it may; one that does not come up is passed over for the rest of that moment, as if it could not run; left out, every time), `pause` (seconds, above 0 and at most 60: the step says and does nothing until so long after its trigger, then all of it; meanwhile no other step of its quest runs for the player, and one who leaves the world has it done then; a step with `to`, or one run by a kill, a hurt or a take, takes none), `permissions` (`{ grant, revoke }`, either or both, no bit in both: bits added to and taken from the permissions the player always lets through, after its effects, every client that knows the player told; `grant = 0xC0000` lets players of other kingdoms who hold it too fight the player anywhere, peace areas included).
@@ -434,7 +437,8 @@ given; left out, any item), `wants` (exactly how many of it: any other count is 
 back, with the person's `refuse-give` line naming the item if it has one, else its plain refusal; left out,
 whatever is given is taken whole), `gives`, `counts` (what it gives in its place, from the person), `gives_one_of`
 (as a step's), `effects`,
-`text` (what it puts on the player, cast by the person, and a text after them), `effects_quiet` (as a step's),
+`text` (what it puts on the player, cast by the person, and a text after them), `effects_quiet`, `effects_spellcraft`,
+`effects_lasts` (as a step's),
 `fx` (what the person or the object plays as it takes the item), `requires` (as a step's; not met, the item is refused). A step the give
 runs comes first, and a row for the item comes before one for any item. The person says its `accept` lines at a
 give naming the item and no quest, in their `order`, else one of those naming no item.
