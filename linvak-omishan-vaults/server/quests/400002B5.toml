@@ -26,7 +26,8 @@ needs = 3
 trigger = { use = 0x47002F97 }
 update = "complete"
 gives = [0x470013EC]
-prov = { from = "authored", by = "Dereth Network", note = "the menhir's touch ends it with the vault's crystallized vitae (its own line and the vitae's description), as 2017's Osteth twin", confidence = "low" }
+effects = [0x6F001C64]
+prov = { from = "authored", by = "Dereth Network", note = "the menhir's touch ends it with the vault's crystallized vitae (its own line and the vitae's description), as 2017's Osteth twin", confidence = "low", fields = { effects = { from = "authored", by = "Dereth Network", note = "a tenth of the player's vitae, as the twin took in 2017 and as this journal says it takes some", confidence = "low" } } }
 
 [[step]]
 key = "back-to-the-archon-a"

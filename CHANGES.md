@@ -1,5 +1,12 @@
 # Changes
 
+## Unreleased
+
+- Drudgenip now keeps your vitae if you die while it lasts. New pack `drudgenip/`.
+- Touching a menhir in the master vaults now sacrifices a tenth of your vitae. Packs `quest-uses/`, `linvak-omishan-vaults/`.
+- Eshivon now tells where a cache gem leads and teaches tool crafters the cache machines. Pack `arcanum-caches/`.
+- The cleansed forge in the plane of chaos now takes some vitae for your blood. Pack `chaos-forge-armor/`.
+
 ## v0.45.0
 
 - 52 quests now pay the experience the wiki gives, many that paid none. Packs `guide-givers/`, `kill-quests/`, `knorr-mysteries/`, `maps-and-mines/`, `quest-cancel-waits/`, `quest-catalog/`, `quest-durations/`, `quest-pay/`, `quest-pay-levels/`, `quest-points/`, `quest-points-more/`, `quest-refusals/`, `quest-refusals-more/`, `seed-2017/`.

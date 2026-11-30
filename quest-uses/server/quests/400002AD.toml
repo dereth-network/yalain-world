@@ -15,4 +15,5 @@ needs = 3
 trigger = { use = 0x47002F9E }
 update = "complete"
 gives = [0x470013F4]
-prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-USES-2017", ref = "c:aa4882fc", confidence = "medium", sample = { sessions = 2 } }
+effects = [0x6F001C64]
+prov = { from = "capture", evidence = "AC2-EVID-WDB-QUEST-USES-2017", ref = "c:aa4882fc", confidence = "medium", sample = { sessions = 2 }, fields = { effects = { from = "authored", by = "Dereth Network", note = "2017: the touch took vitae from 100 to 90 with the tap's appearance 0x4100030B, 2 of 2, as the journal says it takes some; the install's tap of a tenth with that appearance stands for it", confidence = "medium" } } }
