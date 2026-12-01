@@ -43,7 +43,7 @@ A lot. There is no known server data to reference, so most of the world is missi
 | store templates | 1,008 | 12 with listings |
 | storekeeper templates | 126 | 17 placed |
 | quests | 2,323 | 252, 18 with their steps |
-| lines in NPCs' string tables | 51,296 | 5,510, 1,033 of them heard in 2017 |
+| lines in NPCs' string tables | 51,296 | 5,404, 1,033 of them heard in 2017 |
 
 ## Contributing
 

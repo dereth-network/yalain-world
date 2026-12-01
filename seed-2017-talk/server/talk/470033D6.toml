@@ -420,15 +420,13 @@ prov = { from = "capture", evidence = "AC2-EVID-WDB-TALK-2017", ref = "c:8a4fa4e
 key = "t-33d6-d1e02c42"
 who = 0x470033D6
 line = { table = 0x25002AFE, string = 0xD1E02C42 }
-line_name = "ID_BestowalGaerlan"
-role = "offer"
 how = "emote"
 when = "give"
 quest = 0x40000294
 update = "complete"
 item = 0x47001B9F
 order = 6
-prov = { from = "capture", evidence = "AC2-EVID-WDB-TALK-2017", ref = "c:deb82ab2", confidence = "high", sample = { lines = 4, sessions = 4 }, fields = { role = { from = "derived", rule = "talk-token-role" }, line_name = { from = "derived", rule = "talk-token-role" } } }
+prov = { from = "capture", evidence = "AC2-EVID-WDB-TALK-2017", ref = "c:deb82ab2", confidence = "high", sample = { lines = 4, sessions = 4 } }
 
 [[talk]]
 key = "t-33d6-d1e02cc2"

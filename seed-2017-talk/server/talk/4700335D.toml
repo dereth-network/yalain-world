@@ -40,13 +40,3 @@ role = "accept"
 how = "tell"
 when = "give"
 prov = { from = "derived", rule = "talk-token-role", record = 0x25002ACA, confidence = "low" }
-
-[[talk]]
-key = "t-335d-7698481d"
-who = 0x4700335D
-line = { table = 0x25002ACA, string = 0x7698481D }
-line_name = "ID_Attack_GetMaxRange3"
-role = "combat"
-how = "tell"
-when = "attack"
-prov = { from = "derived", rule = "talk-token-role", record = 0x25002ACA, confidence = "high" }

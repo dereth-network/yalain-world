@@ -163,3 +163,14 @@ quest = 0x80000303
 update = "bestow"
 order = 1
 prov = { from = "capture", evidence = "AC2-EVID-WDB-TALK-2017", ref = "c:aa51035d", confidence = "medium", sample = { lines = 2, sessions = 2 }, fields = { role = { from = "derived", rule = "talk-token-role" }, line_name = { from = "derived", rule = "talk-token-role" } } }
+
+[[talk]]
+key = "t-32d2-ef3e7abc"
+who = 0x470032D2
+line = { table = 0x25002A91, string = 0xEF3E7ABC }
+line_name = "ID_DonePhase1"
+role = "advance"
+how = "tell"
+when = "use"
+update = "advance"
+prov = { from = "derived", rule = "talk-token-role", record = 0x25002A91, confidence = "medium" }
