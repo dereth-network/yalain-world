@@ -19,8 +19,9 @@ template = 0x47001154
 cell = 0x0AC4018F
 at = [206.40, -200.00, 100.37]
 rotation = [0.707107, 0, 0, 0.707107]
+name = { table = 0x25001B44, string = 0x1DE22D16 }
 to = "desolation-storeroom-out"
-prov = { from = "authored", by = "Dereth Network", note = "the store room's door from inside, behind its landing, to the tunnels; no recording", confidence = "low" }
+prov = { from = "authored", by = "Dereth Network", note = "the store room's door from inside, behind its landing, to the tunnels; no recording", confidence = "low", fields = { name = { from = "authored", by = "Dereth Network", note = "the servers' name for a dungeon's way out, as recorded in 2005 and 2017; no source names this one", confidence = "low" } } }
 
 [[object]]
 key = "desolation-maproom-door"
@@ -41,8 +42,9 @@ template = 0x47001154
 cell = 0x0AC4018B
 at = [0.00, 204.00, 100.37]
 rotation = [0, 0, 0, 1]
+name = { table = 0x25001B44, string = 0x1DE22D16 }
 to = "desolation-maproom-out"
-prov = { from = "authored", by = "Dereth Network", note = "the room of the wells's door from inside, behind its landing, to the tunnels; no recording", confidence = "low" }
+prov = { from = "authored", by = "Dereth Network", note = "the room of the wells's door from inside, behind its landing, to the tunnels; no recording", confidence = "low", fields = { name = { from = "authored", by = "Dereth Network", note = "the servers' name for a dungeon's way out, as recorded in 2005 and 2017; no source names this one", confidence = "low" } } }
 
 [[object]]
 key = "desolation-shop-door"
@@ -61,8 +63,9 @@ template = 0x47001154
 cell = 0x0AC40190
 at = [180.00, 175.75, 100.37]
 rotation = [1, 0, 0, 0]
+name = { table = 0x25001B44, string = 0x1DE22D16 }
 to = "desolation-shop-out"
-prov = { from = "authored", by = "Dereth Network", note = "the shapers' room's door from inside, behind its landing, to the tunnels; no recording", confidence = "low" }
+prov = { from = "authored", by = "Dereth Network", note = "the shapers' room's door from inside, behind its landing, to the tunnels; no recording", confidence = "low", fields = { name = { from = "authored", by = "Dereth Network", note = "the servers' name for a dungeon's way out, as recorded in 2005 and 2017; no source names this one", confidence = "low" } } }
 
 [[object]]
 key = "desolation-tibri-exit"

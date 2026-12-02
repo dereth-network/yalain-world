@@ -10,6 +10,7 @@
 - A guild officer in Cragstone's market now sells peddler permits for more listings. Pack `consignment-limits/`.
 - The taunting orb pet now blasts the creatures beside it as it is killed. Pack `pet-armor/`.
 - Charges of mana and the Archon rewards can now be used once every 22 hours. New pack `control-quests/`.
+- Portals in the Olthoi Wastes' hive and other dungeons no longer show a missing-name error. Packs `ancient-crypt/`, `artefon-salvation/`, `aun-tanua-fortress/`, `cacophos/`, `drudge-hero-shrine/`, `geraines-tomb/`, `goarata-undercrofts/`, `heart-of-darkness/`, `knorr-crypt/`, `knorr-desolation/`, `knorr-mysteries/`, `natures-friend/`, `path-into-darkness/`, `skyport-mine/`.
 
 ## v0.45.0
 

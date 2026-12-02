@@ -8,8 +8,9 @@ template = 0x47001154
 cell = 0x04950187
 at = [-19.89, 111.41, 25.70]
 rotation = [1.0, 0.0, 0.0, 0.0]
+name = { table = 0x25001B44, string = 0x1DE22D16 }
 to = "ld-agent"
-prov = { from = "authored", by = "Dereth Network", note = "a way back 2 m behind the scriptorium's landing, to the agent of the dark; no source names one", confidence = "low" }
+prov = { from = "authored", by = "Dereth Network", note = "a way back 2 m behind the scriptorium's landing, to the agent of the dark; no source names one", confidence = "low", fields = { name = { from = "authored", by = "Dereth Network", note = "the servers' name for a dungeon's way out, as recorded in 2005 and 2017; no source names this one", confidence = "low" } } }
 
 [[camp]]
 key = "ld-scroll"
