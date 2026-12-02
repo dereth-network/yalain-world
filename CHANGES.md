@@ -1,6 +1,6 @@
 # Changes
 
-## Unreleased
+## v0.46.0
 
 - The Shinoko bounties now pay coins when you finish them. Pack `guide-camps/`.
 - Drudgenip now keeps your vitae if you die while it lasts. New pack `drudgenip/`.
