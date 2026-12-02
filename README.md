@@ -34,16 +34,16 @@ A lot. There is no known server data to reference, so most of the world is missi
 
 | | in the client DATs | in the database |
 |---|---:|---:|
-| landblocks with something built on them | 2,221 | 717 with people or objects |
-| NPC templates | 912 | 418 placed |
-| creature templates | 2,578 | 935 in a camp |
+| landblocks with something built on them | 2,221 | 1,120 with people or objects |
+| NPC templates | 912 | 623 placed |
+| creature templates | 2,578 | 1,501 in a camp |
 | generator profiles | 2,143 | names only, no contents |
-| loot profiles | 880 | 341 |
-| item magic effects | 720 | none |
-| store templates | 1,008 | 12 with listings |
-| storekeeper templates | 126 | 17 placed |
-| quests | 2,323 | 252, 18 with their steps |
-| lines in NPCs' string tables | 51,296 | 5,404, 1,033 of them heard in 2017 |
+| loot profiles | 880 | 642 |
+| item magic effects | 720 | 353 that treasure draws |
+| store templates | 1,008 | 18 with listings |
+| storekeeper templates | 126 | 18 placed |
+| quests | 2,323 | 1,151, 735 with their steps |
+| lines in NPCs' string tables | 51,296 | 5,761, 1,104 of them heard in 2017 |
 
 ## Contributing
 
